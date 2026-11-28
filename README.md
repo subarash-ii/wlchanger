@@ -4,10 +4,10 @@
 
 **Change wallpapers on Wayland with animated transitions and a rofi-powered picker.**
 
-![License](https://img.shields.io/github/license/subarash-ii/wlchanger?style=plastic&color=blue)
-![TypeScript](https://img.shields.io/badge/typescript-5-3178C6?style=plastic&logo=typescript&logoColor=white)
-![Bun](https://img.shields.io/badge/bun-1-F9F1E1?style=plastic&logo=bun&logoColor=black)
-![Platform](https://img.shields.io/badge/platform-Wayland%20·%20Linux-4C1D3D?style=plastic&logo=linux&logoColor=white)
+![License](https://img.shields.io/github/license/subarash-ii/wlchanger?style=for-the-badge&color=blue)
+![TypeScript](https://img.shields.io/badge/typescript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Bun](https://img.shields.io/badge/bun-1-F9F1E1?style=for-the-badge&logo=bun&logoColor=black)
+![Platform](https://img.shields.io/badge/platform-Wayland%20·%20Linux-4C1D3D?style=for-the-badge&logo=linux&logoColor=white)
 
 [Installation](#-installation) · [Usage](#-usage) · [Configuration](#-configuration) · [Troubleshooting](#-troubleshooting)
 

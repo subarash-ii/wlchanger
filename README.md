@@ -1,120 +1,137 @@
+<div align="center">
+
 # WLChanger
 
-A wallpaper changer script for Wayland compositors with animated transitions and rofi integration.
+**Change wallpapers on Wayland with animated transitions and a rofi-powered picker.**
 
-## Quick Navigation
-- [Installation](#installation)
-- [Usage](#usage)  
-- [Configuration](#configuration)
+![License](https://img.shields.io/github/license/subarash-ii/wlchanger?style=plastic&color=blue)
+![TypeScript](https://img.shields.io/badge/typescript-5-3178C6?style=plastic&logo=typescript&logoColor=white)
+![Bun](https://img.shields.io/badge/bun-1-F9F1E1?style=plastic&logo=bun&logoColor=black)
+![Platform](https://img.shields.io/badge/platform-Wayland%20·%20Linux-4C1D3D?style=plastic&logo=linux&logoColor=white)
 
-## Dependencies
+[Installation](#-installation) · [Usage](#-usage) · [Configuration](#-configuration) · [Troubleshooting](#-troubleshooting)
 
-WLChanger requires the following dependencies:
+</div>
 
-- **swww** - Wayland wallpaper daemon
-- **rofi** - Application launcher/menu system
+---
 
-### Installing Dependencies
+## About
 
-#### Debian/Ubuntu
-```bash
-$ sudo apt update
-$ sudo apt install rofi
-# Check https://github.com/Horus645/swww for installation instructions
-```
+WLChanger is a small CLI utility that lists your wallpapers in a `rofi` menu and smoothly switches to the one you pick via the `swww` daemon. Written in TypeScript and compiled to a single static Linux x64 binary.
 
-#### Arch Linux
-```bash
-$ sudo pacman -S rofi swww
-```
+## Features
 
-#### Fedora
-```bash
-$ sudo dnf install rofi
-$ sudo dnf install swww
-```
+- 🖼️ **Rofi wallpaper picker** — every image from your wallpaper folder in one menu
+- ✨ **Animated transitions** — 11 effects: fade, wipe, grow, wave and more
+- ⚙️ **Simple configuration** — one INI file, everything else works out of the box
+- 🚀 **Ready-made binary** — no runtime needed, just download and run
+- 🧠 **Environment checks** — keeps track of missing dependencies and whether `swww-daemon` is running
 
-## Installation
+## Requirements
 
-### Method 1: Download Pre-built Binary
+- A Wayland compositor
+- [`swww`](https://github.com/Horus645/swww) — wallpaper daemon running in the background (`swww-daemon`)
+- [`rofi`](https://github.com/davatorium/rofi) — for the picker menu
+- Images in your wallpaper directory
 
-1. Download the latest `wlchanger-linux-x64` file from the [releases page](https://github.com/Maksym-Ryaboshapka/wlchanger/releases)
-2. Start the wallpaper daemon:
-   ```bash
-   $ swww-daemon
-   ```
-3. Make the binary executable:
-   ```bash
-   $ chmod +x wlchanger-linux-x64
-   ```
-4. Run the application:
-   ```bash
-   $ ./wlchanger-linux-x64
-   ```
-
-### Method 2: Build from Source
-
-Requirements: [Bun](https://bun.sh) runtime
+### Installing dependencies
 
 ```bash
-$ git clone https://github.com/Maksym-Ryaboshapka/wlchanger.git
-$ cd wlchanger
-$ bun install
-$ bun compile
-$ ./bin/wlchanger-linux-x64
+# Arch Linux
+sudo pacman -S rofi swww
 ```
-
-### Method 3: Build with Docker
-
-Requirements: [Bun](https://bun.sh) runtime and Docker
 
 ```bash
-$ git clone https://github.com/Maksym-Ryaboshapka/wlchanger.git
-$ cd wlchanger
-$ bun install
-$ bun docker:build
-$ ./bin/wlchanger-linux-x64
+# Debian/Ubuntu
+sudo apt update && sudo apt install rofi
+# Build swww from the instructions at: https://github.com/Horus645/swww
 ```
-
-## Usage
-
-After installation, simply run:
 
 ```bash
-$ wlchanger
+# Fedora
+sudo dnf install rofi swww
 ```
 
-> **Note:** If the command doesn't work, try restarting your terminal session.
+## 📦 Installation
 
-## Configuration
+### Method 1 — pre-built binary
 
-WLChanger uses a configuration file located at `~/.config/wlchanger/wlchanger.conf`.
+1. Download `wlchanger-linux-x64` from the [releases page](https://github.com/subarash-ii/wlchanger/releases)
+2. Make it executable and run:
 
-### Configuration Options
+```bash
+chmod +x wlchanger-linux-x64
+./wlchanger-linux-x64
+```
 
-| Option | Default Value | Description |
-|--------|---------------|-------------|
+> [!NOTE]
+> Make sure the `swww-daemon` is already running, otherwise the utility will report an error.
+
+### Method 2 — build from source
+
+Only [Bun](https://bun.sh) is required:
+
+```bash
+git clone https://github.com/subarash-ii/wlchanger.git
+cd wlchanger
+bun install
+bun compile
+./bin/wlchanger-linux-x64
+```
+
+### Method 3 — build with Docker
+
+```bash
+git clone https://github.com/subarash-ii/wlchanger.git
+cd wlchanger
+bun install
+bun docker:build
+./bin/wlchanger-linux-x64
+```
+
+The build runs inside an `oven/bun` container, and the resulting binary is copied to `./bin`.
+
+## 🚀 Usage
+
+```bash
+wlchanger
+```
+
+Once launched, a `rofi` menu opens with your wallpapers — pick one, and it smoothly replaces the current wallpaper.
+
+> [!TIP]
+> If the command is not found, restart your terminal or add the binary directory to your `PATH`.
+
+## ⚙️ Configuration
+
+Config file: `~/.config/wlchanger/wlchanger.conf` (optional — defaults are used if it doesn't exist).
+
+| Option | Default | Description |
+|--------|---------|-------------|
 | `animation` | `fade` | Animation type for wallpaper transitions |
 | `wallpapersDir` | `~/Pictures/Wallpapers` | Directory containing wallpaper images |
 | `steps` | `30` | Number of animation steps |
 | `fps` | `30` | Animation frames per second |
 
-### Available Animations
+<details>
+<summary><strong>All available animations</strong></summary>
 
-- `simple` - No animation, instant change
-- `fade` - Fade transition between wallpapers
-- `left` - Slide in from left
-- `right` - Slide in from right
-- `top` - Slide in from top
-- `bottom` - Slide in from bottom
-- `wipe` - Wipe transition effect
-- `grow` - Growing transition effect
-- `center` - Transition from center outward
-- `outer` - Transition from edges inward
-- `random` - Random animation selection
-- `wave` - Wave transition effect
+| Animation | Effect |
+|-----------|--------|
+| `simple` | No animation, instant change |
+| `fade` | Fade transition between wallpapers |
+| `left` / `right` | Slide in from left / right |
+| `top` / `bottom` | Slide in from top / bottom |
+| `wipe` | Wipe transition effect |
+| `grow` | Grows over the previous wallpaper |
+| `center` | From the center outward |
+| `outer` | From the edges inward |
+| `wave` | Wave transition effect |
+| `random` | Random animation on each run |
 
-### Example Configuration
+</details>
+
+### Example configuration
 
 ```ini
 animation=fade
@@ -123,22 +140,16 @@ steps=30
 fps=30
 ```
 
-## Requirements
+## 🔧 Troubleshooting
 
-- Wayland compositor
-- swww daemon running in background
-- Wallpaper images in the configured directory
+- **Command not found** — restart your terminal or add the binary to your `PATH`
+- **No wallpapers shown** — make sure the `wallpapersDir` exists and contains image files
+- **Animation not working** — check that the daemon is running: `pgrep swww-daemon`
 
-## Troubleshooting
+## 🤝 Contributing
 
-1. **Command not found**: Restart your terminal or add the binary to your PATH
-2. **No wallpapers shown**: Ensure your wallpapers directory exists and contains image files
-3. **Animation not working**: Check that swww-daemon is running: `pgrep swww-daemon`
-
-## Contributing
-
-Feel free to submit issues and pull requests to improve WLChanger.
+Issues and pull requests are welcome — fork the repo, make your changes and open a PR.
 
 ## License
 
-[MIT Licence](./LICENCE)
+Distributed under the [MIT](./LICENCE) license.

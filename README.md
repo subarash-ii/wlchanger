@@ -7,7 +7,6 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Bun](https://img.shields.io/badge/Bun-F9F1E1?logo=bun&logoColor=black)](https://bun.sh)
 [![Release](https://img.shields.io/github/v/release/subarash-ii/wlchanger)](https://github.com/subarash-ii/wlchanger/releases/latest)
-[![Code size](https://img.shields.io/github/languages/code-size/subarash-ii/wlchanger)](https://github.com/subarash-ii/wlchanger)
 [![Platform](https://img.shields.io/badge/platform-Wayland%20·%20Linux-4C1D3D?logo=linux&logoColor=white)](https://wayland.freedesktop.org)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](./LICENCE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-blueviolet)](#-contributing)
